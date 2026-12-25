@@ -93,7 +93,7 @@ Use **Workers & Pages → c-chat → Settings → Builds → Connect** to link G
 2. Choose **New room → Public**. Open the same room in the second window. A message sent in either window should appear in both without refreshing.
 3. Star the room, choose **Favorites**, and refresh. Stars are saved in the same browser profile.
 4. Create a **Private** room with a fresh passphrase of at least 10 characters. The room title and description are public. Use **Copy room link** and share the password separately. Check that a wrong password in the second window reveals no history. After joining, leaving or reloading requires entering the password again.
-5. In **Videos**, paste a video URL and select **Go**. For a keyword search, choose **Search Piped** or **Search YouTube**. If a video blocks embedding, try the provider link. Playback depends on the service and the network.
+5. In **Videos**, paste a video URL and select **Play here**. For a keyword search, choose **Search Invidious** or **Search YouTube**. If a video blocks embedding, try the provider link. Playback depends on the service and the network.
 6. In **Books**, check the date alongside **Weekly top 10**. A saved chart is explicitly labeled. **Full chart** opens the source.
 
 ## What is stored
@@ -107,7 +107,7 @@ Use **Workers & Pages → c-chat → Settings → Builds → Connect** to link G
 ## Data sources and maintenance
 
 - **Books** checks the [Goodreads U.S. most-read list](https://www.goodreads.com/book/most_read?category=all&country=US&duration=w) on the first Books request of each UTC day. Goodreads generates that chart weekly. The first ten entries are shown with the chart date. If the public page blocks access or changes markup, the last successful chart remains available. A first-run fallback contains the December 20, 2026 chart. Update the fallback or parser in `src/books.js` if needed. [Goodreads no longer issues new public API keys](https://www.goodreads.com/group/show/8095-goodreads-developers).
-- **Videos** uses the [YouTube privacy-enhanced player](https://support.google.com/youtube/answer/171780) after a viewer submits a video link. [Piped](https://piped.video/) is a separate service. C-Chat links out for searches and alternative playback. It does not proxy videos or guarantee access on restricted networks.
+- **Videos** uses the [YouTube privacy-enhanced player](https://support.google.com/youtube/answer/171780) after a viewer submits a video link. Choose a public [Invidious server](https://docs.invidious.io/instances/) for external playback. Switching servers preserves your query. Use Open Invidious again after switching. C-Chat links out for searches and alternative playback. It does not proxy videos or guarantee access on restricted networks.
 - **Customization** lives in `public/styles.css` and `public/assets/`. For new installations, edit `initialRooms` in `src/worker.js` to set starter rooms. Data is seeded only once. Avoid changing the Durable Object class, migration tag or hub name on an existing deployment unless you plan a data migration.
 - **Tests** run against Cloudflare's local runtime with simulated external book responses. `npm run check` validates Worker packaging without publishing. Tests and the dry run require no credentials.
 - **Credits** include locally bundled DM Sans and Nunito fonts and Lucide icons. Their licenses are in `public/assets/`.

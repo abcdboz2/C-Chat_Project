@@ -1,39 +1,67 @@
-import { $, esc, icon, videoId, dateLabel } from './ui.js'
+import { $, esc, icon, videoLinks, servers, dateLabel } from './ui.js'
 
 const remote = (url, label) => `<a class="secondary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label} ${icon('arrow-up-right',17)}</a>`
 const intro = (page, title, description) => `<div class="page-head ${page}"><div>
    <h1>${title}</h1><p>${description}</p></div><img src="/assets/${page}.svg" alt=""></div>`
 export function videos(main) {
-  main.innerHTML = intro('videos','Video lounge','Search for a video or paste a link to watch here.') +
-    `<section class="sheet media"><form id="video-search"><label class="search">${icon('search')}
-    <input name="query" aria-label="Video search or link" required maxlength="400" placeholder="Search or paste a YouTube link…" type="search"></label>
-    <button type="submit" class="primary">Go ${icon('arrow-right',18)}</button></form>
+  main.innerHTML = intro('videos','Video lounge','Search Invidious or paste a link to play a video here.') +
+    `<section class="sheet media"><form id="video-search">
+    <label class="search">${icon('search')}<input name="query" aria-label="Video search or link" maxlength="400" placeholder="Search or paste a video link" type="search"></label>
+    <button type="submit" class="primary">Search</button></form>
     <div class="ideas">${['Lofi study beats','Cozy gaming','Book recs','Drawing tutorials'].map(term =>
       `<button type="button" class="pill">${term}</button>`).join('')}</div>
-    <div id="player"></div>
-    <div class="row" id="links"></div>
-    <p class="hint">Piped and YouTube open in a new tab. Playback depends on your network and the video’s settings.</p></section>`
+    <p id="invalid-video" class="error" role="alert"></p>
+    <div id="player" hidden></div>
+    <div class="sources">
+      <label>Invidious server<select id="server">${servers.map(host => `<option>${host}</option>`).join('')}</select></label>
+      <div class="row" id="links"></div>
+    </div>
+    <p class="hint">External links open in a new tab. If playback fails, switch servers and open the video again.</p></section>`
   const form = $('#video-search')
   const input = form.elements.query
   const player = $('#player')
-  function update(play = false) {
-    const text = input.value.trim()
-    const id = videoId(text)
-    const query = encodeURIComponent(text)
-    const path = id ? 'watch?v=' + id : text ? 'results?search_query=' + query : ''
-    $('#links').innerHTML = remote('https://piped.video/' + path, text && !id ? 'Search Piped' : 'Open Piped') +
-      remote('https://www.youtube.com/' + path, text && !id ? 'Search YouTube' : 'Open YouTube')
-    if (play && id) {
-      player.innerHTML = `<iframe title="YouTube video" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen></iframe>`
-    } else if (play && text) {
-      player.innerHTML = `<h3>Search for “${esc(text)}”</h3><p>Choose where to search below, then paste a video link here to play it.</p>`
-    } else if (!text || !player.querySelector('iframe')) {
-      player.innerHTML = `<h3>${icon('circle-play',25)} Watch here</h3><p>Paste a YouTube or Piped video link above and press Go.</p>`
+  const selector = $('#server')
+  try {
+    const saved = localStorage.getItem('cc.videoServer')
+    if (servers.includes(saved)) selector.value = saved
+  } catch { /* Browsing without storage is fine. */ }
+  function update() {
+    const links = videoLinks(input.value, selector.value)
+    const search = input.value.trim() && !links?.id
+    form.querySelector('button').textContent = links?.id ? 'Play here' : 'Search'
+    $('#invalid-video').textContent = links ? '' : 'Paste a YouTube or Invidious video link, or enter keywords.'
+    $('#links').innerHTML = links ? remote(links.alternative, search?'Search Invidious':'Open Invidious') +
+      remote(links.youtube, search?'Search YouTube':'Open YouTube') : ''
+    if (player.dataset.id !== links?.id) {
+      player.replaceChildren()
+      player.hidden = true
+      delete player.dataset.id
     }
+    return links
   }
-  form.onsubmit = e => { e.preventDefault(); update(true) }
-  input.oninput = () => update()
-  document.querySelectorAll('.ideas button').forEach(b => b.onclick = () => { input.value = b.textContent; update(true) })
+  form.onsubmit = event => {
+    event.preventDefault()
+    const links = update()
+    if (!links) return
+    if (!links.id) {
+      if (!input.value.trim()) { input.focus(); return }
+      $('#links a').click()
+      return
+    }
+    player.hidden = false
+    player.dataset.id = links.id
+    player.innerHTML = `<iframe title="YouTube video" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${links.id}" allowfullscreen></iframe>`
+  }
+  selector.onchange = () => {
+    try { localStorage.setItem('cc.videoServer',selector.value) } catch {}
+    update()
+  }
+  input.oninput = update
+  document.querySelectorAll('.ideas button').forEach(b => b.onclick = () => {
+    input.value = b.textContent
+    update()
+    input.focus()
+  })
   update()
 }
 export async function books(main) {

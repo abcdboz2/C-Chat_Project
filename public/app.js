@@ -70,7 +70,7 @@ function lobby() {
   const home = page === 'home'
   main.innerHTML = (home ? `<section class="hero"><div class="welcome">
     <div class="date">${icon('calendar-days',16)}<span id="today">${dateLabel()}</span></div>
-    <h1>Hey, <span id="greeting">${esc(profile.nickname)}</span>!<svg class="doodle" viewBox="0 0 52 48" aria-hidden="true"><path d="M23 39C13 32 0 14 10 8Q19 2 25 18C37-3 58 9 41 26Q34 34 23 39Z" fill="#ffb4ce" stroke="#f075a0" stroke-width="3.7" stroke-linejoin="round" transform="rotate(11 26 24)"/></svg></h1>
+    <h1>Hey, <span id="greeting">${esc(profile.nickname)}</span>!</h1>
     <p>Chat, watch, or find your next read.</p>${newRoom}
     </div></section>` : '') +
    `<div class="${home?'columns':'wide'}"><section class="rooms">
@@ -82,8 +82,8 @@ function lobby() {
     </div>
     <div class="sheet"><div id="directory"></div>${home?`<a id="see-all" href="#chats" hidden>View all rooms ${icon('arrow-right',17)}</a>`:''}</div>
    </section>
-   ${home?`<aside><div class="row heading"><h2>Explore ${icon('sparkles',22)}</h2></div>
-    <div class="shortcuts">${[['videos','Video lounge','Watch with YouTube or Piped'],['books','Book nook','Top reads on Goodreads']].map(([id,title,caption]) =>
+   ${home?`<aside><div class="row heading"><h2>Explore</h2></div>
+    <div class="shortcuts">${[['videos','Video lounge','Search or watch a video'],['books','Book nook','Top reads on Goodreads']].map(([id,title,caption]) =>
       `<a class="shortcut ${id}" href="#${id}"><div><h3>${title}</h3><p>${caption}</p>
       <span class="go">${icon('arrow-right',21)}</span></div>
       <img src="/assets/${id}.svg" alt=""></a>`).join('')}</div>

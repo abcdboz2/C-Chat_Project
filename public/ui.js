@@ -62,9 +62,28 @@ export function videoId(value) {
     const url = new URL(/^https?:\/\//i.test(value) ? value : 'https://' + value)
     const host = url.hostname.replace(/^(?:www|m|music)\./, '')
     if (host === 'youtu.be') return valid(url.pathname.split('/')[1])
-    if (!['youtube.com','youtube-nocookie.com','piped.video'].includes(host)) return ''
+    if (!['youtube.com','youtube-nocookie.com','piped.video', ...servers].includes(host)) return ''
     if (url.pathname === '/watch') return valid(url.searchParams.get('v'))
     if (/^\/(embed|shorts|live)\//.test(url.pathname)) return valid(url.pathname.split('/')[2])
   } catch { /* regular search query */ }
   return ''
+}
+
+export const servers = [
+  'invidious.tiekoetter.com', 'yt.chocolatemoo53.com',
+  'invidious.nerdvpn.de', 'inv.nadeko.net'
+]
+
+export function videoLinks(value, server) {
+  const host = servers.includes(server) ? server : servers[0]
+  const text = value.trim()
+  const id = videoId(text)
+  if (!id && /^https?:\/\//i.test(text)) return null
+  const query = encodeURIComponent(text)
+  const watch = id ? 'watch?v=' + id : ''
+  return {
+    id,
+    alternative: 'https://' + host + '/' + (watch || (text ? 'search?q=' + query : '')),
+    youtube: 'https://www.youtube.com/' + (watch || (text ? 'results?search_query=' + query : ''))
+  }
 }
