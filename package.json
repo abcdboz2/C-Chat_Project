@@ -1,0 +1,20 @@
+{
+  "name": "c-chat-project",
+  "description": "A little corner to chat, watch and read, built on Cloudflare Workers.",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261217.1",
+    "wrangler": "4.177.0"
+  }
+}

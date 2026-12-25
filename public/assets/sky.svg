@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 250" fill="none">
+<defs>
+ <linearGradient id="fluff" x2="0.12" y2="1"><stop stop-color="#fff"/><stop offset=".73" stop-color="#fafefe"/><stop offset="1" stop-color="#c9eeff"/></linearGradient>
+ <linearGradient id="band" x2=".8" y2="1"><stop stop-color="#aeffff"/><stop offset=".44" stop-color="#49e4ec"/><stop offset="1" stop-color="#1cb8db"/></linearGradient>
+ <linearGradient id="cups" x2=".42" y2="1"><stop stop-color="#79ffff"/><stop offset=".5" stop-color="#38deec"/><stop offset="1" stop-color="#27aed7"/></linearGradient>
+ <linearGradient id="love" x2="0" y2="1"><stop stop-color="#ffb5d2"/><stop offset="1" stop-color="#ff89b8"/></linearGradient>
+ <path id="spark" d="M0-15Q2-3 12 0Q2 2 0 15Q-2 2-12 0Q-2-3 0-15" stroke-linejoin="round"/>
+ <g id="star" stroke="#eba83c" stroke-width="2.5" stroke-linejoin="round"><path fill="#ffdc5c" d="M-5-14Q0-24 5-14L9-8L17-6Q24-5 19 2L13 8L14 16Q15 23 7 19L0 15L-8 19Q-15 22-14 15L-13 7L-19 1Q-25-6-16-7L-9-8Z"/><path d="M-5-5L0-13" stroke="#fff9bf" stroke-width="3" stroke-linecap="round"/></g>
+ <g id="heart"><path d="M0-7C-9-22-30-10-16 6L-3 18Q0 21 3 18L16 6C30-10 9-22 0-7Z" fill="url(#love)" stroke="#e872a8" stroke-width="2.5"/><path d="M-13-3Q-12-8-7-7" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+ <g id="eye"><ellipse rx="7.5" ry="10" fill="#233658"/><circle cx="-2" cy="-4" r="2.8" fill="white"/></g>
+ <path id="cloud" d="M-70 51C-128 49-127-28-78-32C-69-60-47-68-28-62C-3-105 60-89 66-47C94-46 107-28 106-10C142 14 113 63 75 56C59 72 31 74 12 60C-12 80-49 76-61 51Z"/>
+ <g id="cup" stroke="#28729d" stroke-linejoin="round" stroke-width="3.2">
+  <rect x="-22" y="-37" width="39" height="80" rx="18" fill="#338fb8"/>
+  <rect x="-17" y="-37" width="38" height="78" rx="18" fill="url(#cups)"/>
+  <rect x="-5" y="-30" width="32" height="64" rx="16" fill="#67f3f2"/>
+  <ellipse cx="14" cy="2" rx="12" ry="24" fill="#43d1e1" stroke="none"/>
+  <path d="M4-20q2-6 8-5M-7-28l-2 4" stroke="white" stroke-linecap="round" stroke-width="4"/>
+ </g>
+</defs>
+<!-- Soft distant cloud banks -->
+<g fill="#fff" fill-opacity=".52">
+ <path d="M90 242q37-68 91-41c16-49 68-52 91-29q27-29 68-3c39-24 83-5 97 18q17-14 47-13q27-57 78-34q9-36 52-33q21-48 66-44v187z"/>
+ <path d="M98 35q-3-20 19-17q6-21 30-19q18-1 23 19q20-3 24 17Z" opacity=".56"/>
+ <path d="M531 22q1-19 21-16q10-32 43-20q19 9 18 23q22-3 27 13Z" opacity=".65"/>
+</g>
+<path d="M-2 250q30-48 77-33q15-35 50-22q17-46 76-24q21 10 25 37q48-24 78 15q10-26 60-11q43-39 71-9q20-32 62-19q13-35 54-33q16-38 52-27q26-49 77-6v132Z" fill="#ecfcff"/>
+<path d="M78 250q36-35 77-19q14-22 42-14q40-19 65 9q38-36 80-11q29-23 80-9q43-30 79-14q55-47 110-20q31-36 69-22v100Z" fill="#d4f5ff"/>
+<!-- Plane and hand-drawn trail -->
+<path d="M19 175c21-37 62-33 78-49c25-26-19-47-25-22c-8 37 61 40 95-3" stroke="#5dbfcf" stroke-dasharray="5 7" stroke-width="2.8" stroke-linecap="round"/>
+<g transform="translate(201 83) rotate(-12)" stroke="#319aba" stroke-width="2.5" stroke-linejoin="round">
+ <path d="M-36-9L38-23L4 27L-5 5Z" fill="#fff"/>
+ <path d="M-11 2L-11 22L38-23Z" fill="#99e4f5"/>
+ <path d="M-11 22L1 15L-6 7Z" fill="#5cc3de"/>
+ <path d="M-6 7L38-23L10 28Z" fill="#fff"/>
+</g>
+<g fill="white">
+ <use xlink:href="#spark" transform="translate(72 62) scale(.83)"/><use xlink:href="#spark" transform="translate(133 169) scale(.54)"/>
+ <use xlink:href="#spark" transform="translate(505 31) scale(.8)"/><use xlink:href="#spark" transform="translate(273 142) scale(.85)"/>
+ <use xlink:href="#spark" transform="translate(606 86) scale(1.02)"/>
+ <circle cx="250" cy="25" r="4"/><circle cx="544" cy="90" r="3.5"/><circle cx="146" cy="65" r="3.5"/><circle cx="643" cy="33" r="4"/><circle cx="235" cy="130" r="4"/>
+</g>
+<use xlink:href="#star" transform="translate(308 46) rotate(-14) scale(.86)"/>
+<use xlink:href="#star" transform="translate(577 127) rotate(11) scale(.72)"/>
+<use xlink:href="#heart" transform="translate(560 53) rotate(16) scale(.85)"/>
+<use xlink:href="#heart" transform="translate(241 174) rotate(-15) scale(.66)"/>
+<!-- Cloud mascot -->
+<g transform="translate(414 133) rotate(-6)">
+ <path d="M-110 10C-138-153 132-154 113 8" stroke="#28729d" stroke-width="19" stroke-linecap="round"/>
+ <path d="M-110 10C-138-153 132-154 113 8" stroke="url(#band)" stroke-width="12" stroke-linecap="round"/>
+ <path d="M-86-74Q-58-107-4-107" stroke="#edffff" stroke-width="4.5" stroke-linecap="round"/>
+ <use xlink:href="#cup" transform="translate(-110 4) rotate(-8) scale(-1 1)"/>
+ <use xlink:href="#cloud" y="6" fill="#6bbcd4" opacity=".38"/>
+ <use xlink:href="#cloud" fill="url(#fluff)" stroke="#347ca6" stroke-width="3.8" stroke-linejoin="round"/>
+ <path d="M-103 21q14 29 47 18q21 35 67 10q30 17 54-2" stroke="#d7f4ff" stroke-width="7" stroke-linecap="round"/>
+ <g fill="#ffadc3"><ellipse cx="-63" cy="14" rx="16" ry="9"/><ellipse cx="47" cy="14" rx="16" ry="9"/></g>
+ <path d="M-69 15l2-4m5 5l2-4m6 4l2-4m91 4l2-4m5 4l2-4m5 4l2-4" stroke="#fff" opacity=".7" stroke-width="2" stroke-linecap="round"/>
+ <use xlink:href="#eye" transform="translate(-48 -5)"/><use xlink:href="#eye" transform="translate(31 -5)"/>
+ <path d="M-20 3q11 19 23 0" stroke="#233658" stroke-width="4.7" stroke-linecap="round"/>
+ <use xlink:href="#cup" transform="translate(101 5) rotate(9)"/>
+ <path d="M116 14l-7-9q-4-11 5-7q6-7 8 2z" fill="white"/>
+</g>
+<path d="M507 250q15-37 55-36q13-51 67-28q17-18 51-10v74ZM109 250q0-23 32-23q24-41 68-10q22-13 47 2q23-46 76-16q34-3 52 47Z" fill="#fff" fill-opacity=".86"/>
+<use xlink:href="#star" transform="translate(527 213) scale(.93) rotate(-12)"/>
+<path d="M264 98v-26l19-5v24" stroke="#4ba5cb" stroke-width="4.8" stroke-linejoin="round"/>
+<g fill="#4ba5cb"><ellipse cx="258" cy="99" rx="8" ry="6" transform="rotate(-22 258 99)"/><ellipse cx="277" cy="92" rx="8" ry="6" transform="rotate(-22 277 92)"/></g>
+<path d="M580 199l9-23q3 9 9 12" stroke="#a28dda" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="574" cy="200" rx="9" ry="6.6" fill="#a28dda"/>
+</svg>

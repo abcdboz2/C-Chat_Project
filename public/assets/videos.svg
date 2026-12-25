@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 190 174" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs><path id="shine" d="M0-13Q1-2 10 0Q1 1 0 13Q-1 2-10 0Q-1-2 0-13Z" />
+<g id="star" stroke="#dc9c4a" stroke-width="2.8"><path fill="#ffdc6b" d="M-5-14Q0-24 5-14L9-8L17-6Q24-5 19 2L13 8L14 16Q15 23 7 19L0 15L-8 19Q-15 22-14 15L-13 7L-19 1Q-25-6-16-7L-9-8Z"/><path d="M-5-5L0-13" stroke="white" stroke-width="3"/></g>
+<linearGradient id="case" x2="0" y2="1"><stop stop-color="#e3d4ff"/><stop offset="1" stop-color="#b399fa"/></linearGradient>
+<linearGradient id="screen" x2=".15" y2=".95"><stop stop-color="#735bab"/><stop offset="1" stop-color="#9e8dde"/></linearGradient></defs>
+<ellipse cx="97" cy="151" rx="67" ry="8" fill="#bfa6e9" opacity=".45"/>
+<g transform="rotate(7 110 93)" stroke="#624b95" stroke-width="3">
+<path d="M95 59L67 23M95 59l27-43" stroke-width="4"/>
+<circle cx="67" cy="23" r="5" fill="#ffadca"/><circle cx="122" cy="16" r="5" fill="#ffd466"/>
+<rect x="76" y="43" width="36" height="22" rx="10" fill="#b19be3"/>
+<path d="M54 130v11q0 6 12 5l8-14m49-2v12q0 6 12 5l8-16" fill="#9381d1"/>
+<rect x="50" y="50" width="116" height="87" rx="19" fill="#9981de"/>
+<rect x="32" y="50" width="123" height="87" rx="19" fill="url(#case)"/>
+<path d="M39 70q1-13 14-13h55m9 0h4" stroke="#fff" stroke-width="5"/>
+<rect x="42" y="63" width="79" height="62" rx="14" fill="#fff8ee"/>
+<rect x="48" y="69" width="67" height="50" rx="10" fill="url(#screen)" stroke-width="2"/>
+<path d="M54 83q-1-9 9-9h7" stroke="#c8baff" stroke-width="3.5"/>
+<path d="M74 84q0-4 4-2l18 10q3 2 0 5l-18 10q-4 2-4-2Z" fill="white" stroke="none"/>
+<circle cx="138" cy="77" r="8.5" fill="#ffadc7"/><circle cx="138" cy="100" r="7" fill="#ffe082"/>
+<path d="M136 74l-2 2m3 21l-2 2" stroke="#fff"/>
+<path d="M130 116h14m-14 6h14"/>
+</g>
+<use xlink:href="#star" transform="translate(33 53) rotate(-14) scale(.75)"/>
+<g fill="white"><use xlink:href="#shine" transform="translate(162 33) scale(1.19)"/><use xlink:href="#shine" transform="translate(23 123)"/><circle cx="173" cy="49" r="3.5"/></g>
+<path d="M151 142c-10-15-22 4 1 13c25-8 13-27-1-13Z" fill="#ffadc7" stroke="#b56ba0" stroke-width="2.1" transform="rotate(-13 150 150)"/>
+</svg>
